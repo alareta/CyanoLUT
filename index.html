@@ -363,7 +363,7 @@
           <div>
             <h2 style="font-size:15px" data-i18n="a_resp">Respuesta medida del proceso</h2>
             <canvas id="respCanvas" width="380" height="300"></canvas>
-            <p class="hint" style="margin:6px 0 0" data-i18n="a_resphint">Densidad real en la cianotipia según el valor del negativo. La diagonal punteada es la respuesta ideal lineal: cuanto más se aleja tu curva, más corrección hace falta.</p>
+            <p class="hint" style="margin:6px 0 0" data-i18n="a_resphint">Densidad relativa medida en el escaneo según el valor del negativo. La diagonal punteada es la respuesta ideal lineal: cuanto más se aleja tu curva, más corrección hace falta.</p>
             <div class="legend">
               <span><i class="swatch" style="background:var(--prussia)"></i><span data-i18n="lg_curve">Curva (homogeneizada si está activa)</span></span>
               <span><i class="swatch" style="background:rgba(28,63,110,0.30)"></i><span data-i18n="lg_raw">Cruda</span></span>
@@ -452,7 +452,7 @@ const I18N={
   a_drop:"Arrastra aquí el escaneo (PNG o JPG), o pulsa para elegir archivo",
   a_loaderr:"No se pudo abrir la imagen. Si es un TIFF, conviértelo a PNG: este navegador no lee TIFF.",
   a_resp:"Respuesta medida del proceso",
-  a_resphint:"Densidad real en la cianotipia según el valor del negativo. La diagonal punteada es la respuesta ideal lineal: cuanto más se aleja tu curva, más corrección hace falta.",
+  a_resphint:"Densidad relativa medida en el escaneo según el valor del negativo. La diagonal punteada es la respuesta ideal lineal: cuanto más se aleja tu curva, más corrección hace falta.",
   axis_gray:"gris del negativo: opaco → transparente",
   axis_density:"densidad en cianotipia ↑",
   lg_curve:"Curva (homogeneizada si está activa)", lg_raw:"Cruda", lg_ideal:"Ideal lineal",
@@ -469,7 +469,7 @@ const I18N={
   colFirst:(d,c,s)=>`Columna ${d+1}/${c}: haz clic en el centro del <b>paso ${s}</b> (arriba).`,
   colLast:(d,c,s)=>`Columna ${d+1}/${c}: haz clic en el centro del <b>paso ${s}</b> (abajo).`,
   metaGen:(n,c,r,pw,ph,neg)=>`${n} pasos · ${c} columnas × ${r} filas · paso ${pw}×${ph} mm · centrado · lineal · ${neg?'negativo':'positivo'}`,
-  tbl_step:"paso", tbl_col:"col", tbl_mean:"media", tbl_refl:"refl%", tbl_D:"D rel",
+  tbl_step:"paso", tbl_col:"col", tbl_mean:"media", tbl_refl:"valor%", tbl_D:"D rel. escaneo",
   pdfSub:"Cianotipia · imprimir a tamaño real (sin ajuste de escala). Secar 24 h antes de medir.",
   pdfNoLib:"No se pudo cargar la librería de PDF (jsPDF), necesaria solo para el PDF. Comprueba tu conexión y recarga la página, o usa «Descargar PNG», que funciona sin conexión.",
   layoutWarn:"⚠ no cabe en A4 con estos márgenes"
@@ -517,7 +517,7 @@ const I18N={
   a_drop:"Drag the scan here (PNG or JPG), or click to choose a file",
   a_loaderr:"The image could not be opened. If it is a TIFF, convert it to PNG: this browser cannot read TIFF.",
   a_resp:"Measured process response",
-  a_resphint:"Actual density in the cyanotype vs the negative value. The dashed diagonal is the ideal linear response: the further your curve strays, the more correction is needed.",
+  a_resphint:"Relative density measured on the scan vs the negative value. The dashed diagonal is the ideal linear response: the further your curve strays, the more correction is needed.",
   axis_gray:"negative gray: opaque → transparent",
   axis_density:"density in cyanotype ↑",
   lg_curve:"Curve (homogenized if active)", lg_raw:"Raw", lg_ideal:"Linear ideal",
@@ -533,7 +533,7 @@ const I18N={
   colFirst:(d,c,s)=>`Column ${d+1}/${c}: click the centre of <b>step ${s}</b> (top).`,
   colLast:(d,c,s)=>`Column ${d+1}/${c}: click the centre of <b>step ${s}</b> (bottom).`,
   metaGen:(n,c,r,pw,ph,neg)=>`${n} steps · ${c} columns × ${r} rows · step ${pw}×${ph} mm · centred · linear · ${neg?'negative':'positive'}`,
-  tbl_step:"step", tbl_col:"col", tbl_mean:"mean", tbl_refl:"refl%", tbl_D:"D rel",
+  tbl_step:"step", tbl_col:"col", tbl_mean:"mean", tbl_refl:"value%", tbl_D:"rel. D (scan)",
   pdfSub:"Cyanotype · print at real size (no scaling). Dry 24 h before measuring.",
   pdfNoLib:"The PDF library (jsPDF), needed only for the PDF, could not load. Check your connection and reload the page, or use \u201cDownload PNG\u201d, which works offline.",
   layoutWarn:"\u26a0 does not fit on A4 with these margins"
@@ -581,7 +581,7 @@ const I18N={
   a_drop:"Glissez le scan ici (PNG ou JPG), ou cliquez pour choisir un fichier",
   a_loaderr:"Impossible d'ouvrir l'image. S'il s'agit d'un TIFF, convertissez-le en PNG : ce navigateur ne lit pas le TIFF.",
   a_resp:"Réponse mesurée du procédé",
-  a_resphint:"Densité réelle du cyanotype en fonction de la valeur du négatif. La diagonale en pointillés est la réponse linéaire idéale : plus votre courbe s'en éloigne, plus la correction nécessaire est importante.",
+  a_resphint:"Densité relative mesurée sur le scan en fonction de la valeur du négatif. La diagonale en pointillés est la réponse linéaire idéale : plus votre courbe s'en éloigne, plus la correction nécessaire est importante.",
   axis_gray:"gris du négatif : opaque → transparent",
   axis_density:"densité du cyanotype ↑",
   lg_curve:"Courbe (homogénéisée si activée)", lg_raw:"Brute", lg_ideal:"Idéale linéaire",
@@ -597,7 +597,7 @@ const I18N={
   colFirst:(d,c,s)=>`Colonne ${d+1}/${c} : cliquez au centre du <b>palier ${s}</b> (en haut).`,
   colLast:(d,c,s)=>`Colonne ${d+1}/${c} : cliquez au centre du <b>palier ${s}</b> (en bas).`,
   metaGen:(n,c,r,pw,ph,neg)=>`${n} paliers · ${c} colonnes × ${r} lignes · palier ${pw}×${ph} mm · centré · linéaire · ${neg?'négatif':'positif'}`,
-  tbl_step:"palier", tbl_col:"col", tbl_mean:"moy.", tbl_refl:"réfl%", tbl_D:"D rel",
+  tbl_step:"palier", tbl_col:"col", tbl_mean:"moy.", tbl_refl:"valeur%", tbl_D:"D rel. (scan)",
   pdfSub:"Cyanotype · imprimer à taille réelle (sans mise à l'échelle). Sécher 24 h avant de mesurer.",
   pdfNoLib:"La bibliothèque PDF (jsPDF), nécessaire uniquement pour le PDF, n'a pas pu se charger. Vérifiez votre connexion et rechargez la page, ou utilisez « Télécharger le PNG », qui fonctionne hors ligne.",
   layoutWarn:"\u26a0 ne tient pas sur A4 avec ces marges"
@@ -645,7 +645,7 @@ const I18N={
   a_drop:"Arrastatu eskaneoa hona (PNG edo JPG), edo sakatu fitxategi bat aukeratzeko",
   a_loaderr:"Ezin izan da irudia ireki. TIFF bat bada, bihurtu PNGra: nabigatzaile honek ez du TIFF irakurtzen.",
   a_resp:"Prozesuaren erantzun neurtua",
-  a_resphint:"Zianotipiaren benetako dentsitatea negatiboaren balioaren araberakoa da. Diagonal puntukatua erantzun linealaren ideala da: zure kurba zenbat eta gehiago aldentzen den, orduan eta zuzenketa gehiago behar da.",
+  a_resphint:"Eskaneoan neurtutako dentsitate erlatiboa, negatiboaren balioaren arabera. Diagonal puntukatua erantzun linealaren ideala da: zure kurba zenbat eta gehiago aldentzen den, orduan eta zuzenketa gehiago behar da.",
   axis_gray:"negatiboaren grisa: opakua → gardena",
   axis_density:"zianotipiako dentsitatea ↑",
   lg_curve:"Kurba (homogeneizatua aktibo badago)", lg_raw:"Gordina", lg_ideal:"Ideal lineala",
@@ -661,7 +661,7 @@ const I18N={
   colFirst:(d,c,s)=>`${d+1}/${c} zutabea: sakatu <b>${s}. mailaren</b> erdigunea (goian).`,
   colLast:(d,c,s)=>`${d+1}/${c} zutabea: sakatu <b>${s}. mailaren</b> erdigunea (behean).`,
   metaGen:(n,c,r,pw,ph,neg)=>`${n} maila · ${c} zutabe × ${r} errenkada · maila ${pw}×${ph} mm · zentratua · lineala · ${neg?'negatiboa':'positiboa'}`,
-  tbl_step:"maila", tbl_col:"zut", tbl_mean:"batez b.", tbl_refl:"isla%", tbl_D:"D erl",
+  tbl_step:"maila", tbl_col:"zut", tbl_mean:"batez b.", tbl_refl:"balioa%", tbl_D:"D erl. (eskan.)",
   pdfSub:"Zianotipia · benetako tamainan inprimatu (eskalarik gabe). 24 h lehortu neurtu aurretik.",
   pdfNoLib:"Ezin izan da PDF liburutegia (jsPDF) kargatu; PDFrako soilik behar da. Egiaztatu konexioa eta birkargatu orria, edo erabili \u00abDeskargatu PNGa\u00bb, konexiorik gabe funtzionatzen baitu.",
   layoutWarn:"\u26a0 ez da A4-an sartzen marjina hauekin"
@@ -1683,7 +1683,7 @@ document.getElementById('a_acv').onclick=()=>{
 /* ---- export csv ---- */
 document.getElementById('a_csv').onclick=()=>{
   const rows=measured.rows;const lut=correctionLUT();
-  let csv='paso,media_0_255,reflectancia,densidad_rel,descartado\n';
+  let csv='paso,media_0_255,valor_canal_0_1,densidad_rel_escaneo,descartado\n';
   rows.forEach(r=>csv+=`${r.idx},${r.mean.toFixed(1)},${r.refl.toFixed(4)},${r.Dnorm.toFixed(4)},${discarded.has(r.idx)?1:0}\n`);
   csv+='\nLUT_input_0_255,output_0_255\n';
   lut.forEach((v,i)=>csv+=`${i},${v}\n`);
